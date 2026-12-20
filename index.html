@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Ayo Belajar!</title>
+<!-- Agar bisa dipasang di layar utama iPhone/iPad/Android ("Add to Home Screen") -->
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Ayo Belajar">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#4a90e2">
+<link rel="apple-touch-icon" href="ikon-180.png">
+<link rel="icon" type="image/png" href="ikon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --biru:#4a90e2; --hijau:#3dbb6c; --kuning:#ffc93c; --merah:#ff6b6b;
+    --ungu:#9b6bff; --oranye:#ff9f43; --tosca:#20c5c5; --pink:#ff7eb6;
+    --teks:#2d3047;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; min-height:100vh; color:var(--teks);
+    font-family:'Fredoka','Comic Sans MS','Segoe UI',sans-serif;
+    background:linear-gradient(160deg,#e0f4ff 0%,#fff6e0 60%,#ffe8f1 100%);
+    user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+    -webkit-tap-highlight-color:transparent; -webkit-text-size-adjust:100%;
+  }
+  button{font-family:inherit; cursor:pointer; border:none; touch-action:manipulation; color:inherit}
+
+  /* ===== Header ===== */
+  header{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:10px 20px; background:#fffc; box-shadow:0 2px 8px #0001;
+    position:sticky; top:0; z-index:10;
+  }
+  .logo{font-size:1.5rem; font-weight:700; color:var(--biru); cursor:pointer}
+  .kanan{display:flex; gap:12px; align-items:center}
+  .bintang{font-size:1.5rem; font-weight:700; background:#fff3c4; padding:4px 16px; border-radius:30px}
+  .ikon-btn{font-size:1.5rem; background:#fff; border-radius:50%; width:48px; height:48px; box-shadow:0 2px 6px #0002}
+
+  main{max-width:1050px; margin:0 auto; padding:20px}
+  .judul{text-align:center; font-size:2.6rem; margin:10px 0 6px}
+  .ket{text-align:center; font-size:1.3rem; margin:0 0 20px; opacity:.8}
+
+  /* ===== Tombol umum ===== */
+  .btn{
+    font-size:1.6rem; font-weight:700; color:#fff; padding:16px 28px; border-radius:20px;
+    box-shadow:0 6px 0 #0003; transition:transform .1s;
+  }
+  .btn:active{transform:translateY(4px); box-shadow:0 2px 0 #0003}
+  .btn.kecil{font-size:1.1rem; padding:10px 18px}
+  .w0{background:var(--biru)} .w1{background:var(--hijau)} .w2{background:var(--oranye)}
+  .w3{background:var(--ungu)} .w4{background:var(--pink)} .w5{background:var(--tosca)}
+  .w6{background:var(--merah)}
+  .abu{background:#8d99ae}
+
+  .bar{display:flex; align-items:center; justify-content:space-between; margin-bottom:10px}
+  .kembali{font-size:1.2rem; font-weight:700; background:#fff; padding:10px 18px; border-radius:16px; box-shadow:0 3px 0 #0002}
+
+  /* ===== Menu beranda ===== */
+  .menu{display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:20px; margin-top:20px}
+  .kartu-menu{
+    border-radius:28px; padding:24px; color:#fff; text-align:center;
+    box-shadow:0 8px 0 #0002; transition:transform .15s;
+  }
+  .kartu-menu:hover{transform:scale(1.04) rotate(-1deg)}
+  .kartu-menu .ik{font-size:4.5rem; display:block}
+  .kartu-menu .nm{font-size:1.7rem; font-weight:700}
+  .kartu-menu .sb{font-size:1rem; opacity:.9}
+  .link-ortu{display:block; margin:30px auto 0; font-size:1.1rem; background:#fff; padding:10px 22px; border-radius:20px; box-shadow:0 3px 0 #0002}
+
+  /* ===== Pilih level ===== */
+  .level{display:flex; flex-wrap:wrap; gap:18px; justify-content:center; margin:20px 0}
+  .level .btn{min-width:180px; font-size:2rem; padding:24px}
+
+  /* ===== Progres soal ===== */
+  .titik{display:flex; gap:8px}
+  .titik span{width:22px; height:22px; border-radius:50%; background:#fff; border:3px solid #ccd}
+  .titik span.sudah{background:var(--kuning); border-color:var(--oranye)}
+  .titik span.kini{border-color:var(--biru); transform:scale(1.25)}
+
+  /* ===== Papan angka ===== */
+  .papan{display:grid; gap:8px; margin:10px auto}
+  .papan button{
+    font-size:1.6rem; font-weight:700; padding:12px 0; border-radius:14px; background:#fff;
+    color:var(--teks); box-shadow:0 4px 0 #0002;
+  }
+  .papan.besar button{font-size:2.4rem; padding:22px 0}
+  .papan button.oke{background:var(--hijau); color:#fff}
+  .jejak{text-align:center; font-size:2.2rem; font-weight:700; margin:6px 0 14px; min-height:3rem}
+  .jejak .tanya{display:inline-block; background:var(--kuning); border-radius:14px; padding:0 18px}
+
+  /* ===== Soal ===== */
+  .petunjuk{text-align:center; font-size:1.3rem; margin:4px 0 12px; opacity:.85}
+  .deret{display:flex; justify-content:center; gap:16px; margin:30px 0}
+  .kotak{
+    width:120px; height:120px; border-radius:24px; background:#fff; font-size:3.6rem; font-weight:700;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 6px 0 #0002;
+  }
+  .kotak.kosong{background:var(--kuning); color:#fff; border:4px dashed var(--oranye)}
+  .pilihan{display:flex; justify-content:center; gap:24px; margin:24px 0}
+  .pil{
+    width:130px; height:130px; border-radius:50%; font-size:3.6rem; font-weight:700; color:#fff;
+    background:var(--biru); box-shadow:0 8px 0 #0003;
+  }
+  .pil:nth-child(2){background:var(--ungu)} .pil:nth-child(3){background:var(--oranye)}
+  .pil.benar{background:var(--hijau)!important; transform:scale(1.15)}
+  .pil.salah{opacity:.3}
+
+  .area-benda{
+    display:grid; grid-template-columns:repeat(5,80px); gap:10px; justify-content:center;
+    background:#fff9; border-radius:24px; padding:16px; min-height:120px;
+  }
+  .benda{
+    position:relative; font-size:3.2rem; width:80px; height:80px; background:transparent;
+    border-radius:16px; transition:transform .1s;
+  }
+  .benda:hover{background:#fff}
+  .benda.terhitung{background:#e3fbe9}
+  .lencana{
+    position:absolute; top:-6px; right:-6px; background:var(--merah); color:#fff; font-size:1.1rem;
+    width:30px; height:30px; border-radius:50%; display:flex; align-items:center; justify-content:center;
+  }
+  .lencana:empty{display:none}
+  .tengah{text-align:center; margin:10px 0}
+
+  /* Ambil benda */
+  .target{text-align:center; font-size:2.2rem; font-weight:700; margin:6px 0}
+  .angka-besar{display:inline-block; font-size:4.5rem; color:#fff; background:var(--merah); border-radius:24px; padding:0 28px; margin:0 8px}
+  .dua-kolom{display:grid; grid-template-columns:1fr 1fr; gap:20px; margin:16px 0}
+  .dua-kolom .label{text-align:center; font-size:3rem}
+  .keranjang{background:#fff3c4; border:4px dashed var(--oranye)}
+
+  /* Penjumlahan */
+  .soal-tambah{display:flex; align-items:center; justify-content:center; gap:16px; flex-wrap:wrap; margin:10px 0}
+  .kelompok{text-align:center}
+  .kelompok .area-benda{grid-template-columns:repeat(var(--kol,5),64px); min-height:100px}
+  .kelompok .benda{width:64px; height:64px; font-size:2.6rem}
+  .kelompok .angka{font-size:3rem; font-weight:700}
+  .op{font-size:4rem; font-weight:700; color:var(--merah)}
+  .kel-a .area-benda{background:#dff1ff} .kel-b .area-benda{background:#ffe3ef}
+
+  /* Hubungkan garis */
+  .papan-garis{position:relative; display:grid; grid-template-columns:1fr minmax(100px,240px) 1fr; max-width:820px; margin:10px auto}
+  .lapis-garis{position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+  .kol{display:flex; flex-direction:column; gap:14px}
+  .item-garis{
+    display:flex; align-items:center; gap:12px; background:#fff; border-radius:20px; padding:8px 16px;
+    min-height:110px; box-shadow:0 4px 0 #0002; border:4px solid transparent; color:var(--teks);
+  }
+  .item-garis.dipilih{border-color:var(--kuning); background:#fff8dc; transform:scale(1.03)}
+  .item-garis.cocok{background:#e6fbef; border-color:var(--hijau)}
+  .titik-garis{width:22px; height:22px; border-radius:50%; background:#444; flex:none}
+  .isi-garis{flex:1; display:flex; justify-content:center; align-items:center}
+  .huruf-besar{font-size:4.5rem; font-weight:700; line-height:1}
+  .gbr-kata{display:flex; flex-direction:column; align-items:center}
+  .gbr-kata .em{font-size:3.4rem; line-height:1.1}
+  .gbr-kata small{font-size:1.1rem}
+  .gbr-jumlah{display:grid; grid-template-columns:repeat(3,auto); gap:2px; font-size:1.9rem; line-height:1.1}
+  .gbr-jumlah.banyak{grid-template-columns:repeat(5,auto); font-size:1.5rem}
+  .angka-garis{font-size:3.6rem; font-weight:700}
+
+  /* ===== Selesai ===== */
+  .selesai{text-align:center; padding-top:30px}
+  .piala{font-size:8rem; animation:loncat 1s infinite}
+  .selesai h2{font-size:3rem; margin:10px 0}
+  .selesai p{font-size:1.5rem}
+
+  /* ===== Hafalan ===== */
+  .daftar-surat{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:16px}
+  .kartu-surat{
+    background:#fff; border-radius:22px; padding:16px; text-align:center; box-shadow:0 5px 0 #0002;
+    position:relative; color:var(--teks);
+  }
+  .kartu-surat .ar{font-family:'Amiri Quran','Traditional Arabic','Arabic Typesetting',serif; font-size:2.2rem; color:var(--hijau)}
+  .kartu-surat .lt{font-size:1.4rem; font-weight:700}
+  .kartu-surat .jm{opacity:.7}
+  .kartu-surat .tanda{position:absolute; top:8px; right:12px; font-size:1.8rem}
+
+  .kontrol{background:#fff; border-radius:20px; padding:14px; display:flex; flex-wrap:wrap; gap:14px; align-items:center; justify-content:center; margin-bottom:14px}
+  .grup{display:flex; align-items:center; gap:6px; font-size:1.05rem}
+  .chip{background:#eef; padding:8px 14px; border-radius:14px; font-weight:700; font-size:1rem}
+  .chip.aktif{background:var(--biru); color:#fff}
+  .status{text-align:center; font-size:1.6rem; font-weight:700; min-height:2.4rem}
+
+  .ayat{
+    background:#fff; border-radius:20px; padding:18px 22px; margin-bottom:12px; cursor:pointer;
+    box-shadow:0 4px 0 #0001; border:4px solid transparent; transition:all .2s;
+  }
+  .ayat:hover{border-color:#d6e9ff}
+  .ayat .ar{font-family:'Amiri Quran','Traditional Arabic','Arabic Typesetting',serif; font-size:2.3rem; line-height:2.4; direction:rtl; text-align:right}
+  .ayat .arti{font-size:1.05rem; opacity:.75; margin-top:6px}
+  .ayat.dengar{border-color:var(--biru); background:#eaf4ff}
+  .ayat.tiru{border-color:var(--hijau); background:#e6fbef}
+  .no-ayat{
+    display:inline-flex; align-items:center; justify-content:center; width:46px; height:46px;
+    border:3px solid var(--hijau); border-radius:50%; font-size:1.3rem; margin-right:8px; vertical-align:middle;
+  }
+  .basmalah{text-align:center}
+  .basmalah .ar{text-align:center}
+  .sembunyi-arti .arti{display:none}
+  .pesan{text-align:center; font-size:1.3rem; background:#fff; border-radius:20px; padding:30px}
+
+  /* ===== Halaman orang tua ===== */
+  .ortu{background:#fff; border-radius:24px; padding:24px; font-size:1.1rem}
+  .ortu table{width:100%; border-collapse:collapse; margin:10px 0 20px}
+  .ortu th,.ortu td{border-bottom:1px solid #eee; padding:8px; text-align:left}
+  .ortu h3{margin:18px 0 6px; color:var(--biru)}
+  .ortu li{margin-bottom:6px}
+
+  /* ===== Animasi ===== */
+  .goyang{animation:goyang .4s}
+  @keyframes goyang{0%,100%{transform:translateX(0)}25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+  .berkilau{animation:kilau 1s infinite}
+  @keyframes kilau{0%,100%{box-shadow:0 0 0 0 #ffc93c}50%{box-shadow:0 0 0 10px #ffc93c88}}
+  @keyframes loncat{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+  .konfeti{position:fixed; top:-60px; font-size:2.4rem; pointer-events:none; z-index:99; animation:jatuh linear forwards}
+  @keyframes jatuh{to{transform:translateY(110vh) rotate(360deg)}}
+  .ortu{overflow-x:auto}
+  .bar{flex-wrap:wrap; gap:8px}
+  .grup{flex-wrap:wrap}
+  .kartu-menu,.level .btn,.btn{color:#fff}
+
+  /* ===== Tablet (iPad potret) ===== */
+  @media (max-width: 820px){
+    main{padding:14px}
+    .judul{font-size:2.1rem}
+    .menu{grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:14px}
+    .kartu-menu .ik{font-size:3.6rem}
+    .kartu-menu .nm{font-size:1.4rem}
+  }
+
+  /* ===== HP (iPhone, Android) ===== */
+  @media (max-width: 600px){
+    header{padding:8px 10px}
+    .logo{font-size:1.05rem}
+    .kanan{gap:6px}
+    .bintang{font-size:1.05rem; padding:3px 10px}
+    .ikon-btn{width:38px; height:38px; font-size:1.15rem}
+    main{padding:10px}
+    .judul{font-size:1.6rem}
+    .ket,.petunjuk{font-size:1rem}
+    .kembali{font-size:1rem; padding:8px 12px}
+    .btn{font-size:1.2rem; padding:12px 18px; border-radius:16px}
+    .btn.kecil{font-size:.95rem; padding:8px 12px}
+
+    .menu{grid-template-columns:1fr 1fr; gap:10px; margin-top:10px}
+    .kartu-menu{padding:14px 8px; border-radius:20px}
+    .kartu-menu .ik{font-size:2.8rem}
+    .kartu-menu .nm{font-size:1.1rem}
+    .kartu-menu .sb{font-size:.78rem}
+
+    .level{gap:10px}
+    .level .btn{min-width:130px; font-size:1.35rem; padding:16px}
+
+    .titik{gap:4px}
+    .titik span{width:14px; height:14px; border-width:2px}
+
+    .papan{gap:4px}
+    .papan button{font-size:1rem; padding:8px 0; border-radius:8px}
+    .papan.besar button{font-size:1.6rem; padding:14px 0}
+    .jejak{font-size:1.6rem}
+
+    .deret{gap:8px; margin:20px 0}
+    .kotak{width:70px; height:70px; font-size:2.1rem; border-radius:16px}
+    .pilihan{gap:14px}
+    .pil{width:86px; height:86px; font-size:2.3rem}
+
+    .area-benda{grid-template-columns:repeat(5,54px); gap:6px; padding:10px}
+    .benda{width:54px; height:54px; font-size:2.1rem}
+    .lencana{width:22px; height:22px; font-size:.8rem; top:-4px; right:-4px}
+
+    .target{font-size:1.5rem}
+    .angka-besar{font-size:3rem; padding:0 18px}
+    .dua-kolom{grid-template-columns:1fr; gap:10px}
+    .dua-kolom .label{font-size:2rem}
+
+    .soal-tambah{gap:8px}
+    .kelompok .area-benda{grid-template-columns:repeat(var(--kol,5),40px); min-height:60px}
+    .kelompok .benda{width:40px; height:40px; font-size:1.6rem}
+    .kelompok .angka{font-size:2rem}
+    .op{font-size:2.4rem}
+    .soal-tambah .kotak{width:64px; height:64px}
+
+    .papan-garis{grid-template-columns:1fr 36px 1fr}
+    .kol{gap:8px}
+    .item-garis{min-height:80px; padding:6px 8px; gap:6px; border-radius:14px; border-width:3px}
+    .titik-garis{width:16px; height:16px}
+    .isi-garis svg{width:54px; height:54px}
+    .huruf-besar{font-size:3rem}
+    .gbr-kata .em{font-size:2.3rem}
+    .gbr-kata small{font-size:.8rem}
+    .gbr-jumlah{font-size:1.25rem}
+    .gbr-jumlah.banyak{font-size:.95rem}
+    .angka-garis{font-size:2.5rem}
+
+    .selesai .piala{font-size:5rem}
+    .selesai h2{font-size:2rem}
+    .selesai p{font-size:1.1rem}
+
+    .daftar-surat{grid-template-columns:1fr 1fr; gap:10px}
+    .kartu-surat .ar{font-size:1.7rem}
+    .kartu-surat .lt{font-size:1.1rem}
+    .kontrol{gap:8px; padding:10px}
+    .status{font-size:1.2rem}
+    .ayat{padding:12px 14px}
+    .ayat .ar{font-size:1.75rem; line-height:2.2}
+    .no-ayat{width:36px; height:36px; font-size:1rem}
+    .ortu{padding:14px; font-size:.95rem}
+  }
+
+  /* HP sangat kecil (iPhone SE / mini) */
+  @media (max-width: 380px){
+    .area-benda{grid-template-columns:repeat(5,48px)}
+    .benda{width:48px; height:48px; font-size:1.9rem}
+    .kotak{width:62px; height:62px; font-size:1.9rem}
+    .pil{width:76px; height:76px; font-size:2rem}
+    .kelompok .area-benda{grid-template-columns:repeat(var(--kol,5),34px)}
+    .kelompok .benda{width:34px; height:34px; font-size:1.35rem}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo" id="logo">🌈 Ayo Belajar!</div>
+  <div class="kanan">
+    <button class="ikon-btn" id="tblUlang" title="Dengar petunjuk lagi">🗣️</button>
+    <div class="bintang">⭐ <span id="jmlBintang">0</span></div>
+    <button class="ikon-btn" id="tblSuara" title="Efek suara">🔊</button>
+  </div>
+</header>
+<main id="app"></main>
+
+<script>
+/* =========================================================
+   APLIKASI BELAJAR ANAK — TK A
+   Fokus: berhitung 1–100, jumlah benda ↔ angka,
+          penjumlahan sederhana, hafalan surat pendek.
+   Progres disimpan di localStorage browser (tidak dikirim ke mana pun).
+   Internet hanya dipakai untuk teks & audio murattal surat.
+   ========================================================= */
+
+// ---------- Penyimpanan ----------
+const KUNCI = 'belajarAnak_v1';
+const S = (() => {
+  const awal = {bintang:0, skor:{}, hafal:{}, teks:{}, suara:true, urutAcak:false, ulang:1, jeda:0, arti:true, bicara:true, suaraNama:''};
+  try { return Object.assign(awal, JSON.parse(localStorage.getItem(KUNCI) || '{}')); }
+  catch(e){ return awal; }
+})();
+function simpan(){ localStorage.setItem(KUNCI, JSON.stringify(S)); }
+
+// ---------- Utilitas ----------
+const app = document.getElementById('app');
+let tokenLayar = 0;  // berubah setiap ganti layar, untuk membatalkan proses async lama
+
+function h(tag, props = {}, ...anak){
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(props || {})){
+    if (v == null || v === false) continue;
+    if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'class') e.className = v;
+    else e.setAttribute(k, v);
+  }
+  for (const c of anak.flat(Infinity)){
+    if (c == null || c === false) continue;
+    e.append(c.nodeType ? c : document.createTextNode(String(c)));
+  }
+  return e;
+}
+function render(...isi){
+  tokenLayar++; hentikanAudio();
+  if (adaTTS) speechSynthesis.cancel();
+  instruksiKini = '';
+  app.replaceChildren(...isi.flat()); window.scrollTo(0,0);
+}
+const acak = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const kocok = arr => { const a = [...arr]; for (let i = a.length - 1; i > 0; i--){ const j = acak(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const tidur = ms => new Promise(r => setTimeout(r, ms));
+// [emoji, nama yang diucapkan]
+const EMOJI = [['🍎','apel'],['🍌','pisang'],['🍊','jeruk'],['🍓','stroberi'],['🍇','anggur'],['🍉','semangka'],
+  ['🐟','ikan'],['🐥','anak ayam'],['🐱','kucing'],['🚗','mobil'],['⚽','bola'],['🌸','bunga'],
+  ['🦋','kupu-kupu'],['🐞','kepik'],['🎈','balon'],['🍩','donat'],['🧸','boneka'],['⭐','bintang']];
+const emojiAcak = () => EMOJI[acak(0, EMOJI.length - 1)];
+
+// ---------- Instruksi suara (Text-to-Speech bawaan browser, bahasa Indonesia) ----------
+const adaTTS = 'speechSynthesis' in window;
+let instruksiKini = '';
+const daftarSuaraIndo = () => adaTTS ? speechSynthesis.getVoices().filter(v => /^(id|in)[-_]/i.test(v.lang)) : [];
+function pilihSuara(){
+  const vs = daftarSuaraIndo();
+  return vs.find(v => v.name === S.suaraNama) || vs.find(v => /natural|online|google/i.test(v.name)) || vs[0] || null;
+}
+const bersihkan = t => String(t).replace(/[^\p{L}\p{N}\s.,!?'–-]/gu, '').replace(/\s+/g, ' ').trim();
+function bicara(teks){
+  if (!adaTTS || !S.bicara || !teks) return;
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(bersihkan(teks));
+  u.lang = 'id-ID';
+  const v = pilihSuara(); if (v) u.voice = v;
+  u.rate = .9; u.pitch = 1.1;
+  setTimeout(() => speechSynthesis.speak(u), 60);  // jeda kecil: Chrome kadang membuang ucapan tepat setelah cancel()
+}
+function petunjuk(teks){ instruksiKini = teks; bicara(teks); }
+const PUJIAN = ['Pintar!', 'Hebat!', 'Bagus sekali!', 'Betul!', 'Keren!'];
+const pujian = () => bicara(PUJIAN[acak(0, PUJIAN.length - 1)]);
+// iPhone/iPad: suara baru diizinkan setelah sentuhan pertama — "buka kunci" sekali di sentuhan pertama
+document.addEventListener('pointerdown', function bukaKunci(){
+  document.removeEventListener('pointerdown', bukaKunci);
+  if (adaTTS){ const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); }
+  try { ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)(); ctxAudio.resume(); } catch(e){}
+});
+
+if (adaTTS){
+  speechSynthesis.getVoices();
+  // daftar suara dimuat terlambat; segarkan halaman Ayah/Bunda bila sedang terbuka
+  speechSynthesis.onvoiceschanged = () => { if (document.querySelector('.ortu')) layarOrtu(); };
+}
+
+function goyang(el){ el.classList.remove('goyang'); void el.offsetWidth; el.classList.add('goyang'); }
+
+function konfeti(jumlah = 14){
+  const simbol = ['⭐','🎉','✨','🌟','🎈'];
+  for (let i = 0; i < jumlah; i++){
+    const s = h('span', {class:'konfeti'}, simbol[acak(0, simbol.length - 1)]);
+    s.style.left = acak(0, 95) + 'vw';
+    s.style.animationDuration = (1.2 + Math.random() * 1.3) + 's';
+    s.style.animationDelay = (Math.random() * 0.3) + 's';
+    document.body.append(s);
+    setTimeout(() => s.remove(), 3000);
+  }
+}
+
+// ---------- Efek suara (nada sederhana, bukan suara orang) ----------
+let ctxAudio;
+function nada(frek, durasi = .15, tunda = 0, tipe = 'sine'){
+  if (!S.suara) return;
+  try {
+    ctxAudio = ctxAudio || new (window.AudioContext || window.webkitAudioContext)();
+    if (ctxAudio.state === 'suspended') ctxAudio.resume();
+    const t = ctxAudio.currentTime + tunda;
+    const o = ctxAudio.createOscillator(), g = ctxAudio.createGain();
+    o.type = tipe; o.frequency.value = frek;
+    g.gain.setValueAtTime(.0001, t);
+    g.gain.exponentialRampToValueAtTime(.25, t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, t + durasi);
+    o.connect(g).connect(ctxAudio.destination);
+    o.start(t); o.stop(t + durasi + .05);
+  } catch(e){}
+}
+const suaraBenar = () => { nada(660, .15); nada(880, .25, .12); };
+const suaraSalah = () => nada(200, .3, 0, 'triangle');
+const suaraKlik  = i => nada(380 + Math.min(i, 30) * 25, .1);
+const suaraMenang = () => [523, 659, 784, 1047].forEach((f, i) => nada(f, .2, i * .13));
+
+// ---------- Header ----------
+function perbaruiBintang(){ document.getElementById('jmlBintang').textContent = S.bintang; }
+function tambahBintang(n){ S.bintang += n; simpan(); perbaruiBintang(); }
+document.getElementById('logo').onclick = () => layarBeranda();
+const tblSuara = document.getElementById('tblSuara');
+function perbaruiTblSuara(){ tblSuara.textContent = S.suara ? '🔊' : '🔇'; }
+tblSuara.onclick = () => { S.suara = !S.suara; simpan(); perbaruiTblSuara(); };
+document.getElementById('tblUlang').onclick = () => bicara(instruksiKini || 'Pilih permainan, ya.');
+
+const tombolKembali = (aksi, teks = '⬅ Kembali') => h('button', {class:'kembali', onclick:aksi}, teks);
+
+/* =========================================================
+   BERANDA
+   ========================================================= */
+const GAME = {
+  urut:   {nama:'Urutkan Angka',  ikon:'🔢', warna:'w0', sub:'Ketuk angka 1, 2, 3… berurutan', level:[10,20,50,100], label:m => `1 – ${m}`,
+           ucap:'Ketuk angkanya mulai dari satu, dua, tiga, berurutan.'},
+  hilang: {nama:'Angka Hilang',   ikon:'❓', warna:'w3', sub:'Angka berapa yang hilang?',        level:[10,20,50,100], label:m => `1 – ${m}`,
+           ucap:'Ada satu angka yang hilang. Pilih angka yang tepat.'},
+  hitung: {nama:'Hitung Benda',   ikon:'🍎', warna:'w2', sub:'Ketuk satu-satu, lalu pilih angkanya', level:[5,10,20], label:m => `1 – ${m}`,
+           ucap:'Ketuk bendanya satu per satu sambil berhitung, lalu pilih angkanya.'},
+  ambil:  {nama:'Ambil Benda',    ikon:'🧺', warna:'w1', sub:'Masukkan ke keranjang sesuai angka', level:[5,10,20], label:m => `1 – ${m}`,
+           ucap:'Ambil benda sebanyak angkanya, lalu masukkan ke keranjang.'},
+  tambah: {nama:'Penjumlahan',    ikon:'➕', warna:'w4', sub:'Gabungkan lalu hitung semuanya',    level:[5,10,20], label:m => `Hasil s.d. ${m}`,
+           ucap:'Hitung semua bendanya, lalu pilih jawabannya.'},
+  garis:  {nama:'Hubungkan Garis', ikon:'✏️', warna:'w6', sub:'Ketuk gambar di kiri, lalu ketuk pasangannya di kanan',
+           ucap:'Ketuk gambar di kiri, lalu ketuk pasangannya di kanan.',
+           level:['bentuk','huruf','jumlah5','jumlah10'],
+           label:m => ({bentuk:'🔷 Bentuk', huruf:'🔤 Huruf awal', jumlah5:'🍍 Jumlah 1–5', jumlah10:'🍍 Jumlah 1–10'})[m]},
+};
+
+function layarBeranda(){
+  const kartu = Object.entries(GAME).map(([kode, g]) =>
+    h('button', {class:`kartu-menu ${g.warna}`, onclick:() => layarLevel(kode)},
+      h('span', {class:'ik'}, g.ikon), h('div', {class:'nm'}, g.nama), h('div', {class:'sb'}, g.sub)));
+  kartu.push(h('button', {class:'kartu-menu w5', onclick:layarDaftarSurat},
+    h('span', {class:'ik'}, '📖'), h('div', {class:'nm'}, 'Hafalan Surat'), h('div', {class:'sb'}, 'Dengar & tirukan ayat')));
+  render(
+    h('h1', {class:'judul'}, 'Mau main apa hari ini? 😊'),
+    h('div', {class:'menu'}, kartu),
+    h('button', {class:'link-ortu', onclick:layarOrtu}, '👨‍👩‍👧 Untuk Ayah / Bunda')
+  );
+  petunjuk('Mau main apa hari ini? Pilih salah satu, ya.');
+}
+
+function layarLevel(kode){
+  const g = GAME[kode];
+  const isi = [
+    h('div', {class:'bar'}, tombolKembali(layarBeranda)),
+    h('h2', {class:'judul'}, `${g.ikon} ${g.nama}`),
+    h('p', {class:'ket'}, g.sub),
+    h('div', {class:'level'}, g.level.map((m, i) =>
+      h('button', {class:`btn w${i}`, onclick:() => kode === 'urut' ? mainUrut(m) : mulaiRonde(kode, m)}, g.label(m))))
+  ];
+  if (kode === 'urut'){
+    const t = h('button', {class:'btn kecil abu'});
+    const set = () => t.textContent = S.urutAcak ? '🔀 Posisi angka: ACAK' : '📏 Posisi angka: URUT';
+    t.onclick = () => { S.urutAcak = !S.urutAcak; simpan(); set(); };
+    set();
+    isi.push(h('div', {class:'tengah'}, t));
+  }
+  render(isi);
+  petunjuk(`${g.nama}. ${g.ucap} Pilih levelnya dulu, ya.`);
+}
+
+/* =========================================================
+   GAME 1: URUTKAN ANGKA (papan 1–N)
+   ========================================================= */
+function mainUrut(max){
+  let berikut = 1, salah = 0;
+  const angka = Array.from({length:max}, (_, i) => i + 1);
+  const urutan = S.urutAcak ? kocok(angka) : angka;
+  const kolom = max <= 20 ? 5 : 10;
+  const jejak = h('div', {class:'jejak'});
+  const tombol = {};
+
+  function tampilJejak(){
+    const sebelum = [];
+    for (let i = Math.max(1, berikut - 3); i < berikut; i++) sebelum.push(i);
+    jejak.replaceChildren(...sebelum.map(n => n + ', '), h('span', {class:'tanya'}, '?'));
+  }
+
+  const papan = h('div', {class:'papan' + (max <= 20 ? ' besar' : '')});
+  papan.style.gridTemplateColumns = `repeat(${kolom}, 1fr)`;
+  urutan.forEach(n => {
+    const b = h('button', {}, n);
+    tombol[n] = b;
+    b.onclick = () => {
+      if (b.classList.contains('oke')) return;
+      if (n === berikut){
+        b.classList.add('oke'); b.classList.remove('berkilau');
+        suaraKlik(n % 20); bicara(String(n)); berikut++; salah = 0;
+        if (berikut > max) return selesaiUrut(max);
+        tampilJejak();
+      } else {
+        salah++; suaraSalah(); goyang(b);
+        if (salah >= 2){
+          tombol[berikut].classList.add('berkilau');  // bantuan
+          bicara(berikut === 1 ? 'Cari angka satu. Lihat yang berkedip.' : `Sesudah ${berikut - 1}, angka berapa? Lihat yang berkedip.`);
+        } else bicara('Coba lagi, ya.');
+      }
+    };
+    papan.append(b);
+  });
+  tampilJejak();
+  render(
+    h('div', {class:'bar'}, tombolKembali(() => layarLevel('urut')), h('b', {}, `🔢 1 – ${max}`)),
+    jejak, papan
+  );
+  petunjuk(`Ketuk angka satu dulu, lalu lanjutkan berurutan sampai ${max}.`);
+}
+
+function selesaiUrut(max){
+  const sk = S.skor.urut || (S.skor.urut = {main:0, soal:0, benar:0});
+  sk.main++; sk.terakhir = new Date().toLocaleDateString('id-ID');
+  sk.maks = Math.max(sk.maks || 0, max);
+  const dapat = Math.max(1, max / 10);
+  tambahBintang(dapat);
+  layarSelesai(`Kamu sudah bisa berhitung 1 sampai ${max}! (+${dapat} ⭐)`, () => mainUrut(max), 'urut');
+}
+
+/* =========================================================
+   KERANGKA RONDE (10 soal) untuk game lainnya
+   ========================================================= */
+let ronde = null;
+const SOAL = {};
+
+function mulaiRonde(game, max){
+  ronde = {game, max, no:0, total: game === 'garis' ? 5 : 10, benar:0, salah:0, kunci:false};
+  soalBerikut();
+}
+function soalBerikut(){
+  if (ronde.no >= ronde.total) return selesaiRonde();
+  ronde.no++; ronde.salah = 0; ronde.kunci = false;
+  SOAL[ronde.game](ronde.max);
+}
+function barRonde(){
+  return h('div', {class:'bar'},
+    tombolKembali(() => layarLevel(ronde.game)),
+    h('div', {class:'titik'}, Array.from({length:ronde.total}, (_, i) =>
+      h('span', {class: i < ronde.no - 1 ? 'sudah' : i === ronde.no - 1 ? 'kini' : ''}))));
+}
+function jawabBenar(){
+  if (ronde.kunci) return;
+  ronde.kunci = true;
+  if (ronde.salah === 0) ronde.benar++;
+  tambahBintang(1); suaraBenar(); konfeti(); pujian();
+  const t = tokenLayar;
+  setTimeout(() => { if (t === tokenLayar) soalBerikut(); }, 1600);
+}
+function jawabSalah(el, pesan = 'Coba lagi, ya.'){ ronde.salah++; suaraSalah(); if (el) goyang(el); bicara(pesan); }
+
+function pilihanJawaban(benar, min, max){
+  const s = new Set([benar]);
+  for (let coba = 0; s.size < 3 && coba < 50; coba++){
+    const v = benar + acak(1, 3) * (Math.random() < .5 ? -1 : 1);
+    if (v >= min && v <= max) s.add(v);
+  }
+  for (let v = min; s.size < 3 && v <= max; v++) s.add(v);
+  return kocok([...s]);
+}
+function tombolPilihan(nilai, benar, saatBenar){
+  const b = h('button', {class:'pil'}, nilai);
+  b.onclick = () => {
+    if (ronde.kunci) return;
+    if (nilai === benar){ b.classList.add('benar'); if (saatBenar) saatBenar(); jawabBenar(); }
+    else { b.classList.add('salah'); b.disabled = true; jawabSalah(b); }
+  };
+  return b;
+}
+
+function selesaiRonde(){
+  const r = ronde;
+  const sk = S.skor[r.game] || (S.skor[r.game] = {main:0, soal:0, benar:0});
+  sk.main++; sk.soal += r.total; sk.benar += r.benar;
+  sk.terakhir = new Date().toLocaleDateString('id-ID');
+  simpan();
+  layarSelesai(`${r.benar} dari ${r.total} soal langsung benar`, () => mulaiRonde(r.game, r.max), r.game);
+}
+
+function layarSelesai(teks, mainLagi, game){
+  render(h('div', {class:'selesai'},
+    h('div', {class:'piala'}, '🏆'),
+    h('h2', {}, 'Hebat sekali!'),
+    h('p', {}, teks),
+    h('div', {class:'level'},
+      h('button', {class:'btn w1', onclick:mainLagi}, '🔁 Main lagi'),
+      h('button', {class:'btn w0', onclick:() => layarLevel(game)}, '🎚️ Ganti level'),
+      h('button', {class:'btn w2', onclick:layarBeranda}, '🏠 Beranda'))));
+  suaraMenang(); konfeti(30);
+  petunjuk('Hebat sekali! ' + teks);
+}
+
+/* ---------- Benda yang bisa diketuk & dihitung ---------- */
+function bendaHitung(jumlah, em, penghitung){
+  return Array.from({length:jumlah}, () => {
+    const b = h('button', {class:'benda'}, em, h('span', {class:'lencana'}));
+    b.onclick = () => {
+      if (b.classList.contains('terhitung')) return;
+      penghitung.n++;
+      b.classList.add('terhitung');
+      b.querySelector('.lencana').textContent = penghitung.n;
+      suaraKlik(penghitung.n); bicara(String(penghitung.n));
+    };
+    return b;
+  });
+}
+function resetHitung(daftar, penghitung){
+  penghitung.n = 0;
+  daftar.forEach(b => { b.classList.remove('terhitung'); b.querySelector('.lencana').textContent = ''; });
+}
+
+/* =========================================================
+   GAME 2: ANGKA HILANG
+   ========================================================= */
+SOAL.hilang = max => {
+  const awal = acak(1, max - 3);
+  const deret = [awal, awal + 1, awal + 2, awal + 3];
+  const pos = acak(0, 3), jawab = deret[pos];
+  const kosong = h('div', {class:'kotak kosong'}, '?');
+  render(
+    barRonde(),
+    h('div', {class:'deret'}, deret.map((v, i) => i === pos ? kosong : h('div', {class:'kotak'}, v))),
+    h('div', {class:'pilihan'}, pilihanJawaban(jawab, 1, max).map(v =>
+      tombolPilihan(v, jawab, () => { kosong.textContent = jawab; kosong.style.color = 'var(--teks)'; })))
+  );
+  petunjuk(deret.map((v, i) => i === pos ? 'berapa' : v).join(', ') + '. Angka berapa yang hilang?');
+};
+
+/* =========================================================
+   GAME 3: HITUNG BENDA → pilih angka
+   ========================================================= */
+SOAL.hitung = max => {
+  const n = acak(1, max), [em, nama] = emojiAcak(), p = {n:0};
+  const daftar = bendaHitung(n, em, p);
+  render(
+    barRonde(),
+    h('p', {class:'petunjuk'}, '👆 Ketuk satu per satu sambil berhitung, lalu pilih angkanya'),
+    h('div', {class:'area-benda'}, daftar),
+    h('div', {class:'tengah'}, h('button', {class:'btn kecil abu', onclick:() => resetHitung(daftar, p)}, '🔄 Hitung ulang')),
+    h('div', {class:'pilihan'}, pilihanJawaban(n, 1, max).map(v => tombolPilihan(v, n)))
+  );
+  petunjuk(`Ada berapa ${nama}? Ketuk satu per satu sambil berhitung, lalu pilih angkanya.`);
+};
+
+/* =========================================================
+   GAME 4: AMBIL BENDA sesuai angka
+   ========================================================= */
+SOAL.ambil = max => {
+  const n = acak(1, max), [em, nama] = emojiAcak();
+  const stok = Math.min(n + acak(2, 5), max + 5);
+  const kebun = h('div', {class:'area-benda'});
+  const keranjang = h('div', {class:'area-benda keranjang'});
+  const nomori = () => [...keranjang.children].forEach((b, i) => b.querySelector('.lencana').textContent = i + 1);
+
+  for (let i = 0; i < stok; i++){
+    const b = h('button', {class:'benda'}, em, h('span', {class:'lencana'}));
+    b.onclick = () => {
+      if (ronde.kunci) return;
+      if (b.parentNode === kebun){ keranjang.append(b); suaraKlik(keranjang.children.length); }
+      else { kebun.append(b); b.querySelector('.lencana').textContent = ''; }
+      nomori();
+      bicara(String(keranjang.children.length));
+    };
+    kebun.append(b);
+  }
+  const cek = h('button', {class:'btn w1'}, '✅ Sudah');
+  cek.onclick = () => keranjang.children.length === n
+    ? jawabBenar()
+    : jawabSalah(keranjang, `Belum pas. Isi keranjang harus ${n}. Coba hitung lagi, ya.`);
+
+  render(
+    barRonde(),
+    h('div', {class:'target'}, 'Ambil', h('span', {class:'angka-besar'}, n), em),
+    h('p', {class:'petunjuk'}, '👆 Ketuk benda untuk dimasukkan ke keranjang. Ketuk lagi untuk mengeluarkan.'),
+    h('div', {class:'dua-kolom'},
+      h('div', {}, h('div', {class:'label'}, '🌳'), kebun),
+      h('div', {}, h('div', {class:'label'}, '🧺'), keranjang)),
+    h('div', {class:'tengah'}, cek)
+  );
+  petunjuk(`Ambil ${n} ${nama}, masukkan ke keranjang. Kalau sudah, tekan tombol sudah.`);
+};
+
+/* =========================================================
+   GAME 5: PENJUMLAHAN bergambar
+   ========================================================= */
+SOAL.tambah = max => {
+  const total = acak(2, max), a = acak(1, total - 1), b = total - a;
+  const [em, nama] = emojiAcak(), p = {n:0};
+  const da = bendaHitung(a, em, p), db = bendaHitung(b, em, p);
+  const hasil = h('div', {class:'kotak kosong'}, '?');
+  render(
+    barRonde(),
+    h('p', {class:'petunjuk'}, '👆 Ketuk semua benda sambil berhitung, lalu pilih hasilnya'),
+    h('div', {class:'soal-tambah'},
+      h('div', {class:'kelompok kel-a'}, h('div', {class:'area-benda', style:`--kol:${Math.min(a, 5)}`}, da), h('div', {class:'angka'}, a)),
+      h('div', {class:'op'}, '+'),
+      h('div', {class:'kelompok kel-b'}, h('div', {class:'area-benda', style:`--kol:${Math.min(b, 5)}`}, db), h('div', {class:'angka'}, b)),
+      h('div', {class:'op'}, '='),
+      hasil),
+    h('div', {class:'tengah'}, h('button', {class:'btn kecil abu', onclick:() => resetHitung([...da, ...db], p)}, '🔄 Hitung ulang')),
+    h('div', {class:'pilihan'}, pilihanJawaban(total, 1, max).map(v =>
+      tombolPilihan(v, total, () => { hasil.textContent = total; hasil.style.color = 'var(--teks)'; })))
+  );
+  petunjuk(`${a} ${nama} ditambah ${b} ${nama}, jadi berapa? Ketuk semua sambil berhitung.`);
+};
+
+/* =========================================================
+   GAME 6: HUBUNGKAN GARIS (bentuk / huruf awal / jumlah ↔ angka)
+   Cukup ketuk kiri lalu kanan — garis digambar otomatis.
+   ========================================================= */
+const NS_SVG = 'http://www.w3.org/2000/svg';
+const BENTUK = {
+  kotak:     ['#ff5a5a', '<rect x="8" y="8" width="64" height="64" rx="4"/>'],
+  lingkaran: ['#8fd13f', '<circle cx="40" cy="40" r="34"/>'],
+  segitiga:  ['#4a9be0', '<polygon points="40,6 76,72 4,72"/>'],
+  bintang:   ['#ff4fa0', '<polygon points="40,4 49,30 77,30 54,47 63,74 40,57 17,74 26,47 3,30 31,30"/>'],
+  hati:      ['#9b6bdf', '<path d="M40 72 C4 46 6 8 40 24 C74 8 76 46 40 72Z"/>'],
+  trapesium: ['#ffb030', '<polygon points="22,14 58,14 76,68 4,68"/>'],
+};
+function svgBentuk(j){
+  const s = h('span', {});
+  s.innerHTML = `<svg viewBox="0 0 80 80" width="84" height="84" fill="${BENTUK[j][0]}">${BENTUK[j][1]}</svg>`;
+  return s;
+}
+const HURUF_AWAL = {
+  a: [['🐔','ayam'], ['🍎','apel'], ['🍇','anggur'], ['☁️','awan']],
+  i: [['🐟','ikan'], ['🦆','itik']],
+  u: [['🐍','ular'], ['🦐','udang'], ['🐫','unta']],
+  e: [['🍦','es krim'], ['🦅','elang'], ['🪣','ember']],
+  o: [['💊','obat'], ['🦧','orang utan'], ['🌊','ombak']],
+};
+const WARNA_HURUF = {a:'#ff5a7a', i:'#3a86e0', u:'#2e9e44', e:'#4a4a55', o:'#5bbfc9'};
+const WARNA_GARIS = ['#4a90e2', '#ff6b6b', '#3dbb6c', '#9b6bff', '#ff9f43', '#ff7eb6'];
+let gambarUlangGaris = null;
+window.addEventListener('resize', () => gambarUlangGaris && gambarUlangGaris());
+
+SOAL.garis = mode => {
+  // --- siapkan pasangan ---
+  let pasang;
+  if (mode === 'bentuk'){
+    pasang = kocok(Object.keys(BENTUK)).slice(0, 5).map(j => ({k:j, ucap:j, kiri:() => svgBentuk(j), kanan:() => svgBentuk(j)}));
+  } else if (mode === 'huruf'){
+    pasang = ['a','i','u','e','o'].map(hf => {
+      const opsi = HURUF_AWAL[hf], [em, kata] = opsi[acak(0, opsi.length - 1)];
+      return {k:hf, ucap:`${hf}, ${kata}`,
+        kiri:() => h('span', {class:'huruf-besar', style:`color:${WARNA_HURUF[hf]}`}, hf),
+        kanan:() => h('span', {class:'gbr-kata'}, h('span', {class:'em'}, em), h('small', {}, h('b', {}, kata[0]), kata.slice(1)))};
+    });
+  } else {
+    const maks = mode === 'jumlah5' ? 5 : 10, [em, nama] = emojiAcak();
+    pasang = kocok(Array.from({length:maks}, (_, i) => i + 1)).slice(0, 5).map(n => ({k:n, ucap:`${n} ${nama}`,
+      kiri:() => h('span', {class:'gbr-jumlah' + (n > 6 ? ' banyak' : '')}, Array.from({length:n}, () => h('span', {}, em))),
+      kanan:() => h('span', {class:'angka-garis'}, n)}));
+  }
+  // huruf: kiri tetap a-i-u-e-o seperti lembar kerja; lainnya diacak. Kanan diacak dan diusahakan beda urutan.
+  const kiri = mode === 'huruf' ? pasang : kocok(pasang);
+  let kanan = kocok(pasang);
+  for (let i = 0; i < 10 && kanan.every((p, j) => p.k === kiri[j].k); i++) kanan = kocok(pasang);
+
+  // --- papan ---
+  const papan = h('div', {class:'papan-garis'});
+  const svg = document.createElementNS(NS_SVG, 'svg');
+  svg.setAttribute('class', 'lapis-garis');
+  const kolKiri = h('div', {class:'kol'}), kolKanan = h('div', {class:'kol'});
+  papan.append(kolKiri, h('div'), kolKanan, svg);
+
+  let dipilih = null;
+  const tersambung = [];  // [elKiri, elKanan]
+
+  function pusat(el, r){
+    const b = el.getBoundingClientRect();
+    return [b.left + b.width / 2 - r.left, b.top + b.height / 2 - r.top];
+  }
+  function gambar(){
+    const r = papan.getBoundingClientRect();
+    svg.replaceChildren(...tersambung.map(([a, b], i) => {
+      const [x1, y1] = pusat(a.titik, r), [x2, y2] = pusat(b.titik, r);
+      const l = document.createElementNS(NS_SVG, 'line');
+      Object.entries({x1, y1, x2, y2, stroke:WARNA_GARIS[i % WARNA_GARIS.length], 'stroke-width':7, 'stroke-linecap':'round'})
+        .forEach(([k, v]) => l.setAttribute(k, v));
+      return l;
+    }));
+  }
+  gambarUlangGaris = gambar;
+
+  function klik(el){
+    if (ronde.kunci || el.classList.contains('cocok')) return;
+    if (!dipilih || dipilih.sisi === el.sisi){
+      if (dipilih) dipilih.classList.remove('dipilih');
+      dipilih = el; el.classList.add('dipilih'); suaraKlik(4);
+      return;
+    }
+    const a = dipilih; dipilih = null; a.classList.remove('dipilih');
+    if (a.kunci === el.kunci){
+      a.classList.add('cocok'); el.classList.add('cocok');
+      tersambung.push(a.sisi === 'kiri' ? [a, el] : [el, a]);
+      gambar();
+      if (tersambung.length === pasang.length) jawabBenar();
+      else { nada(660, .12); nada(880, .15, .1); bicara(el.ucap); }
+    } else {
+      jawabSalah(el); goyang(a);
+    }
+  }
+  function buatItem(p, sisi){
+    const titik = h('span', {class:'titik-garis'});
+    const isi = h('span', {class:'isi-garis'}, sisi === 'kiri' ? p.kiri() : p.kanan());
+    const el = h('button', {class:'item-garis'}, sisi === 'kiri' ? [isi, titik] : [titik, isi]);
+    Object.assign(el, {titik, kunci:p.k, sisi, ucap:p.ucap});
+    el.onclick = () => klik(el);
+    return el;
+  }
+  kiri.forEach(p => kolKiri.append(buatItem(p, 'kiri')));
+  kanan.forEach(p => kolKanan.append(buatItem(p, 'kanan')));
+
+  render(
+    barRonde(),
+    h('p', {class:'petunjuk'}, '👆 Ketuk gambar di kiri, lalu ketuk pasangannya di kanan'),
+    papan
+  );
+  const tugas = {
+    bentuk: 'Cocokkan bentuk yang sama.',
+    huruf: 'Hubungkan huruf dengan gambar yang huruf awalnya sama.',
+  }[mode] || 'Hubungkan banyak benda dengan angka yang sesuai.';
+  petunjuk(`${tugas} Ketuk gambar di kiri, lalu ketuk pasangannya di kanan.`);
+};
+
+/* =========================================================
+   HAFALAN SURAT PENDEK
+   Teks: api.alquran.cloud (disimpan setelah dibuka pertama kali)
+   Audio: everyayah.com — Mishary Rashid Alafasy (butuh internet)
+   ========================================================= */
+const SURAT = [
+  {no:1,   nama:'Al-Fatihah',  arab:'الفاتحة',  ayat:7},
+  {no:114, nama:'An-Nas',      arab:'الناس',    ayat:6},
+  {no:113, nama:'Al-Falaq',    arab:'الفلق',    ayat:5},
+  {no:112, nama:'Al-Ikhlas',   arab:'الإخلاص',  ayat:4},
+  {no:111, nama:'Al-Lahab',    arab:'اللهب',    ayat:5},
+  {no:110, nama:'An-Nasr',     arab:'النصر',    ayat:3},
+  {no:109, nama:'Al-Kafirun',  arab:'الكافرون', ayat:6},
+  {no:108, nama:'Al-Kautsar',  arab:'الكوثر',   ayat:3},
+  {no:107, nama:"Al-Ma'un",    arab:'الماعون',  ayat:7},
+  {no:106, nama:'Quraisy',     arab:'قريش',     ayat:4},
+  {no:105, nama:'Al-Fil',      arab:'الفيل',    ayat:5},
+  {no:103, nama:"Al-'Asr",     arab:'العصر',    ayat:3},
+];
+const BASMALAH = 'بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ';
+const pad3 = n => String(n).padStart(3, '0');
+const urlAyat = (s, a) => `https://everyayah.com/data/Alafasy_128kbps/${pad3(s)}${pad3(a)}.mp3`;
+const angkaArab = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+
+// Teks ayat 1 dari API memuat basmalah di depan (kecuali Al-Fatihah) — dibuang agar tidak dobel
+function buangBasmalah(t){
+  const kata = t.replace(/^\uFEFF/, '').split(' ');
+  const dasar = kata[0].replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED]/g, '');
+  return (dasar === 'بسم' && kata.length > 4) ? kata.slice(4).join(' ') : t;
+}
+
+// ---------- Pemutar audio ----------
+const audio = new Audio();
+let tokenPutar = 0;
+function hentikanAudio(){
+  tokenPutar++;
+  audio.pause(); audio.onended = null; audio.onerror = null;
+  document.querySelectorAll('.ayat.dengar,.ayat.tiru').forEach(e => e.classList.remove('dengar', 'tiru'));
+}
+function putarSatu(url){
+  return new Promise((ok, gagal) => {
+    audio.src = url;
+    audio.onended = ok; audio.onerror = gagal;
+    audio.play().catch(gagal);
+  });
+}
+
+function layarDaftarSurat(){
+  const jumlahHafal = SURAT.filter(s => S.hafal[s.no]).length;
+  render(
+    h('div', {class:'bar'}, tombolKembali(layarBeranda), h('b', {}, `⭐ Sudah hafal: ${jumlahHafal} / ${SURAT.length}`)),
+    h('h2', {class:'judul'}, '📖 Hafalan Surat Pendek'),
+    h('div', {class:'daftar-surat'}, SURAT.map(s =>
+      h('button', {class:'kartu-surat', onclick:() => layarSurat(s)},
+        S.hafal[s.no] ? h('span', {class:'tanda'}, '⭐') : null,
+        h('div', {class:'ar'}, s.arab),
+        h('div', {class:'lt'}, s.nama),
+        h('div', {class:'jm'}, `${s.ayat} ayat`))))
+  );
+  petunjuk('Pilih surat yang mau dihafal, ya.');
+}
+
+async function layarSurat(s){
+  render(h('div', {class:'bar'}, tombolKembali(layarDaftarSurat)), h('div', {class:'pesan'}, '⏳ Memuat surat…'));
+  const t = tokenLayar;
+  let data = S.teks[s.no];
+  if (!data){
+    try {
+      const r = await fetch(`https://api.alquran.cloud/v1/surah/${s.no}/editions/quran-uthmani,id.indonesian`);
+      const j = await r.json();
+      const [ar, id] = j.data;
+      data = {ar: ar.ayahs.map(a => a.text), id: id.ayahs.map(a => a.text)};
+      if (s.no !== 1) data.ar[0] = buangBasmalah(data.ar[0]);
+      S.teks[s.no] = data; simpan();
+    } catch(e){
+      if (t !== tokenLayar) return;
+      render(h('div', {class:'bar'}, tombolKembali(layarDaftarSurat)),
+        h('div', {class:'pesan'}, '📡 Belum tersambung internet. Surat ini perlu internet saat dibuka pertama kali.',
+          h('br'), h('br'), h('button', {class:'btn w0', onclick:() => layarSurat(s)}, '🔄 Coba lagi')));
+      return;
+    }
+  }
+  if (t !== tokenLayar) return;
+
+  // --- kartu ayat ---
+  const wadah = h('div', {class: S.arti ? '' : 'sembunyi-arti'});
+  const status = h('div', {class:'status'}, '👆 Ketuk ayat untuk mendengarkan');
+  let kartuBasmalah = null;
+  if (s.no !== 1){
+    kartuBasmalah = h('div', {class:'ayat basmalah', onclick:() => putar([{s:1, a:1, el:kartuBasmalah, sekali:true}])},
+      h('div', {class:'ar'}, BASMALAH));
+    wadah.append(kartuBasmalah);
+  }
+  const kartu = data.ar.map((teks, i) => {
+    const k = h('div', {class:'ayat'},
+      h('div', {class:'ar'}, teks, ' ', h('span', {class:'no-ayat'}, angkaArab(i + 1))),
+      h('div', {class:'arti'}, `${i + 1}. ${data.id[i]}`));
+    k.onclick = () => putar([{s:s.no, a:i + 1, el:k}]);
+    wadah.append(k);
+    return k;
+  });
+
+  // --- pemutaran dengan pengulangan & jeda menirukan (metode talqin) ---
+  const tblPutar = h('button', {class:'btn kecil w1'}, '▶ Putar semua');
+  async function putar(daftar){
+    hentikanAudio();
+    if (adaTTS) speechSynthesis.cancel();  // jangan bertabrakan dengan murattal
+    const my = tokenPutar;
+    tblPutar.textContent = '⏹ Berhenti';
+    try {
+      for (const it of daftar){
+        const kali = it.sekali ? 1 : S.ulang;
+        for (let k = 0; k < kali; k++){
+          if (my !== tokenPutar) return;
+          it.el.classList.add('dengar'); it.el.scrollIntoView({behavior:'smooth', block:'center'});
+          status.textContent = kali > 1 ? `🎧 Dengarkan… (${k + 1}/${kali})` : '🎧 Dengarkan…';
+          await putarSatu(urlAyat(it.s, it.a));
+          if (my !== tokenPutar) return;
+          it.el.classList.remove('dengar');
+          if (S.jeda > 0 && !it.sekali){
+            it.el.classList.add('tiru');
+            status.textContent = '🎤 Sekarang adik yang baca!';
+            await tidur(S.jeda * 1000);
+            if (my !== tokenPutar) return;
+            it.el.classList.remove('tiru');
+          }
+        }
+      }
+      status.textContent = '✨ Selesai! Masya Allah, pintar!';
+    } catch(e){
+      if (my === tokenPutar) status.textContent = '📡 Audio gagal dimuat. Periksa koneksi internet.';
+    } finally {
+      if (my === tokenPutar){ tblPutar.textContent = '▶ Putar semua'; document.querySelectorAll('.ayat.dengar,.ayat.tiru').forEach(e => e.classList.remove('dengar', 'tiru')); }
+    }
+  }
+  tblPutar.onclick = () => {
+    if (tblPutar.textContent.startsWith('⏹')){ hentikanAudio(); tblPutar.textContent = '▶ Putar semua'; status.textContent = '⏸ Berhenti'; return; }
+    const daftar = kartu.map((el, i) => ({s:s.no, a:i + 1, el}));
+    if (kartuBasmalah) daftar.unshift({s:1, a:1, el:kartuBasmalah, sekali:true});
+    putar(daftar);
+  };
+
+  // --- pilihan (chip) ---
+  function grupChip(label, kunci, nilai, teks){
+    const chips = nilai.map((v, i) => {
+      const c = h('button', {class:'chip' + (S[kunci] === v ? ' aktif' : '')}, teks[i]);
+      c.onclick = () => { S[kunci] = v; simpan(); chips.forEach(x => x.classList.remove('aktif')); c.classList.add('aktif'); };
+      return c;
+    });
+    return h('div', {class:'grup'}, label, chips);
+  }
+  const tblArti = h('button', {class:'chip' + (S.arti ? ' aktif' : '')}, 'Arti');
+  tblArti.onclick = () => { S.arti = !S.arti; simpan(); tblArti.classList.toggle('aktif', S.arti); wadah.className = S.arti ? '' : 'sembunyi-arti'; };
+
+  const tblHafal = h('button', {class:'btn kecil ' + (S.hafal[s.no] ? 'w2' : 'abu')});
+  const setHafal = () => tblHafal.textContent = S.hafal[s.no] ? '⭐ Sudah hafal' : '☆ Tandai sudah hafal';
+  tblHafal.onclick = () => {
+    if (S.hafal[s.no]){ delete S.hafal[s.no]; tblHafal.className = 'btn kecil abu'; simpan(); }
+    else {
+      S.hafal[s.no] = new Date().toLocaleDateString('id-ID');
+      tblHafal.className = 'btn kecil w2'; tambahBintang(5); suaraMenang(); konfeti(30);
+    }
+    setHafal();
+  };
+  setHafal();
+
+  render(
+    h('div', {class:'bar'}, tombolKembali(layarDaftarSurat), tblHafal),
+    h('h2', {class:'judul'}, `${s.nama}  `, h('span', {style:"font-family:'Amiri Quran','Traditional Arabic',serif"}, s.arab)),
+    h('div', {class:'kontrol'},
+      tblPutar,
+      grupChip('🔁 Ulang tiap ayat:', 'ulang', [1, 3, 5], ['1×', '3×', '5×']),
+      grupChip('🎤 Jeda menirukan:', 'jeda', [0, 3, 5, 8], ['Tidak', '3 dtk', '5 dtk', '8 dtk']),
+      tblArti),
+    status, wadah
+  );
+  petunjuk(`Surat ${s.nama}. Ketuk ayatnya untuk mendengarkan, atau tekan tombol putar semua.`);
+}
+
+/* =========================================================
+   HALAMAN AYAH / BUNDA
+   ========================================================= */
+function pengaturanSuara(){
+  if (!adaTTS) return h('p', {}, '⚠️ Browser ini tidak mendukung suara. Gunakan Microsoft Edge atau Google Chrome.');
+  const tblNyala = h('button', {class:'btn kecil ' + (S.bicara ? 'w1' : 'abu')}, S.bicara ? '🗣️ Instruksi suara: NYALA' : '🔇 Instruksi suara: MATI');
+  tblNyala.onclick = () => { S.bicara = !S.bicara; simpan(); layarOrtu(); };
+  const vs = daftarSuaraIndo();
+  const kini = pilihSuara();
+  const pilih = h('select', {style:'font-size:1rem; padding:6px; border-radius:10px; margin:0 8px'},
+    vs.map(v => { const o = h('option', {value:v.name}, v.name); if (kini && v.name === kini.name) o.selected = true; return o; }));
+  pilih.onchange = () => { S.suaraNama = pilih.value; simpan(); };
+  const tblTes = h('button', {class:'btn kecil w0', onclick:() => bicara('Halo! Ayo kita belajar berhitung. Satu, dua, tiga.')}, '▶ Tes suara');
+  return h('div', {},
+    h('p', {}, tblNyala),
+    vs.length
+      ? h('p', {}, 'Pilih suara:', pilih, tblTes)
+      : h('p', {}, '⚠️ Belum ada suara Bahasa Indonesia di browser ini. ',
+          'Di Microsoft Edge (dengan internet) biasanya otomatis tersedia suara "Gadis/Ardi Online". ',
+          'Agar bisa tanpa internet: Windows Settings → Time & Language → Speech → Add voices → Indonesian. Setelah itu tutup dan buka lagi browser.'),
+    h('p', {style:'opacity:.7'}, 'Tombol 🗣️ di pojok atas memutar ulang petunjuk. Tombol 🔊 hanya mengatur bunyi efek (ding).'));
+}
+function layarOrtu(){
+  const baris = Object.entries(GAME).map(([kode, g]) => {
+    const sk = S.skor[kode];
+    if (!sk) return h('tr', {}, h('td', {}, `${g.ikon} ${g.nama}`), h('td', {colspan:3}, 'Belum dimainkan'));
+    const info = kode === 'urut'
+      ? `Sampai ${sk.maks || '-'}`
+      : `${sk.benar}/${sk.soal} (${Math.round(sk.benar / sk.soal * 100)}%)`;
+    return h('tr', {}, h('td', {}, `${g.ikon} ${g.nama}`), h('td', {}, `${sk.main}×`), h('td', {}, info), h('td', {}, sk.terakhir || '-'));
+  });
+  const hafal = SURAT.map(s => h('li', {}, `${S.hafal[s.no] ? '✅' : '⬜'} ${s.nama}${S.hafal[s.no] ? ' — ' + S.hafal[s.no] : ''}`));
+
+  render(
+    h('div', {class:'bar'}, tombolKembali(layarBeranda)),
+    h('div', {class:'ortu'},
+      h('h2', {}, '👨‍👩‍👧 Catatan untuk Ayah / Bunda'),
+      h('p', {}, `Total bintang: ⭐ ${S.bintang}`),
+      h('h3', {}, 'Perkembangan permainan'),
+      h('table', {}, h('tr', {}, h('th', {}, 'Permainan'), h('th', {}, 'Dimainkan'), h('th', {}, 'Langsung benar / Capaian'), h('th', {}, 'Terakhir')), baris),
+      h('h3', {}, 'Hafalan surat'),
+      h('ul', {}, hafal),
+      h('h3', {}, 'Instruksi suara'),
+      pengaturanSuara(),
+      h('h3', {}, 'Saran pendampingan'),
+      h('ul', {},
+        h('li', {}, 'Main 10–15 menit per hari, lebih baik rutin daripada lama. Selalu dampingi dan bacakan petunjuknya.'),
+        h('li', {}, 'Berhitung 1–100: naikkan level bertahap (10 → 20 → 50 → 100). Kenalkan pola puluhan: 10, 20, 30, … dengan papan 1–100.'),
+        h('li', {}, 'Benda ↔ angka: minta anak menunjuk/mengetuk satu benda untuk satu sebutan angka. Ulangi dengan benda nyata (kancing, sendok, anak tangga).'),
+        h('li', {}, 'Penjumlahan: mulai dari "Hasil s.d. 5" dengan menghitung semua benda; setelah lancar, ajak "lanjut menghitung" dari angka pertama.'),
+        h('li', {}, 'Hafalan: pakai "Ulang 3×" + "Jeda 5 dtk" agar anak menirukan tiap ayat. Satu surat dikuasai dulu sebelum pindah.'),
+        h('li', {}, 'Progres tersimpan di browser komputer ini saja. Teks dan audio surat butuh internet (teks disimpan setelah dibuka pertama kali).')),
+      h('p', {}, h('button', {class:'btn kecil abu', onclick:() => {
+        if (confirm('Hapus semua bintang, skor, dan tanda hafalan?')){
+          S.bintang = 0; S.skor = {}; S.hafal = {}; simpan(); perbaruiBintang(); layarOrtu();
+        }
+      }}, '🗑️ Reset progres')))
+  );
+}
+
+// ---------- Mulai ----------
+perbaruiBintang(); perbaruiTblSuara(); layarBeranda();
+</script>
+</body>
+</html>
